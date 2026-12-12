@@ -77,6 +77,7 @@ def main():
                 with Image.open(work/name) as im:
                     assert im.size == Image.open(root.parent.parent/'assets'/root.name/name).size
                 print('OK  rebuilt',name)
+        subprocess.run([sys.executable, str(root/"rotation.py")], check=True)
         print("All requested checks passed.")
 
 if __name__=='__main__':
