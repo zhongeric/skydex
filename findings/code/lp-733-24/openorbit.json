@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-21T08:33:49+00:00",
+  "url": "https://caltech.box.com/index.php?rm=box_download_shared_file&shared_name=m90be6hpsjypknrwswkfvw2npiqfotc3&file_id=f_2663043674393",
+  "source": "https://arxiv.org/abs/2612.30798",
+  "source_id": "3587227436617483648",
+  "index_zero_based": 1760941,
+  "match": true,
+  "neighbor_ids": [
+    "3587226268386383232",
+    "3587227436617483648",
+    "3587228295610943744"
+  ],
+  "range_checked": [
+    1760858,
+    1764054
+  ],
+  "sha256_original_row": "ceb5770d37c48b0e4ecdae75d8d51df220801fd1eac4a1c492348065ace76ff0",
+  "byte_offset": 2217065039,
+  "record": {
+    "source_id": "3587227436617483648",
+    "flag": "ok",
+    "flag_bits": "0",
+    "ra": "177.0772141765606",
+    "dec": "-11.287520747037254",
+    "period_days": "1287.3767793083316",
+    "sigma_period_days": "39.00016365245601",
+    "eccentricity": "0.5865190838478196",
+    "sigma_eccentricity": "0.11606368",
+    "a0_mas": "0.2811685347598104",
+    "sigma_a0_mas": "0.023053547",
+    "inclination_deg": "70.951546",
+    "sigma_inclination_deg": "5.048197",
+    "mass_function_msun": "4.1965606e-08",
+    "parallax_corrected_mas": "34.93482654719198",
+    "runner_up_period": "56.138791538045105",
+    "gap": "73.69851377554959",
+    "n_epochs": "67.0",
+    "perspective_corrected": "False",
+    "template_used": "True",
+    "phi_peri_rad": "6.205737607297705",
+    "arg_periastron_deg": "30.293499836334504",
+    "pos_ascending_node_deg": "10.716550336954128",
+    "A_mas": "0.22993414010945482",
+    "B_mas": "0.0906255790310048",
+    "F_mas": "-0.15408973898375508",
+    "G_mas": "0.05147892052024245",
+    "lp_P_025": "1219.8823",
+    "lp_P_975": "1389.4941"
+  },
+  "Gaia_BH1_control": {
+    "source_id": "4373465352415301632",
+    "index_zero_based": 2192180,
+    "match": true,
+    "neighbor_ids": [
+      "4373464390342617472",
+      "4373465352415301632",
+      "4373465627293317632"
+    ],
+    "range_checked": [
+      2189087,
+      2192283
+    ],
+    "sha256_original_row": "7e67c211add467e0b7ebdf36205722edf1b046f6394d0f7c8b1c0973674f67aa",
+    "byte_offset": 2759994940,
+    "period_days": 185.4412434727537
+  },
+  "derived_dark_mass_Mjup_at_primary_0.459_Msun": 2.1722153163604787,
+  "citation": "El-Badry et al. (2026), arXiv:2612.30798, OpenOrbit v2.4, complete and flagged FITS table"
+}
