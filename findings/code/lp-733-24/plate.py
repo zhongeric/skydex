@@ -8,6 +8,40 @@ from matplotlib.lines import Line2D
 import numpy as np
 import twins
 
+def report_panel(path):
+    """Side-by-side vector rendering of the two OpenOrbit predictions."""
+    ink, teal, copper, pale = "#152E3E", "#007875", "#ba5326", "#dce6e6"
+    plt.rcParams.update({"font.size": 9.2, "text.color": ink, "axes.labelcolor": ink,
+        "xtick.color": ink, "ytick.color": ink, "axes.spines.top": False,
+        "axes.spines.right": False, "axes.edgecolor": "#95b1b5",
+        "axes.titleweight": "bold", "axes.titlecolor": ink, "pdf.fonttype": 42})
+    fig, (a,b) = plt.subplots(1,2,figsize=(8.15,3.12))
+    fig.subplots_adjust(left=.085,bottom=.178,right=.993,top=.87,wspace=.26)
+    for ax in (a,b):
+        ax.tick_params(pad=4,length=0)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", lw=.6, color=pale)
+    a.set_title("a    Image profiles",loc="left",pad=8,fontsize=10)
+    x,y=twins.crossings(True)
+    z=np.linspace(0,110,320)
+    a.axvspan(70,110,color="#eff7f5")
+    a.plot(z,twins.attenuation(z),"--",color=copper,lw=1.8,label="Near-twin prediction")
+    a.scatter(x,y,color=teal,edgecolors="white",linewidths=.35,s=23,label="Gaia observations",zorder=4)
+    a.set(xlim=(0,110),ylim=(.52,1.06),yticks=np.arange(.6,1.01,.1),
+          xlabel="Predicted separation along scan (mas)",ylabel="Relative amplitude")
+    a.legend(frameon=False,fontsize=8.2,loc="lower left")
+    b.set_title("b    Calcium absorption at 866 nm",loc="left",pad=8,fontsize=10)
+    c=twins.calcium("plus",True)
+    u=c.velocity_kms.to_numpy()
+    h,e=c.twin.to_numpy(),c.twin_err.to_numpy()
+    b.fill_between(u,h-e,h+e,color=copper,alpha=.17,lw=0)
+    b.plot(u,h,"--",color=copper,lw=1.8)
+    b.errorbar(u,c.high,yerr=c.high_err,fmt="o-",color=teal,ms=3.6,lw=1.18,capsize=2)
+    b.set(xlim=(-72,72),ylim=(.45,1.07),xticks=np.arange(-60,70,20),
+          xlabel="Velocity relative to line centre (km/s)",ylabel="Normalised flux")
+    fig.savefig(path,facecolor="white")
+
+
 def plot(path):
     ink, teal, gold = "#142f41", "#007875", "#bc5423"
     plt.rcParams.update({"font.size": 12, "text.color": ink, "axes.labelcolor": ink,
@@ -47,4 +81,5 @@ def plot(path):
     fig.savefig(path,dpi=122,facecolor="white")
 
 if __name__ == "__main__":
-    plot(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("test.png"))
+    file = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("test.png")
+    (report_panel if file.suffix == ".pdf" else plot)(file)

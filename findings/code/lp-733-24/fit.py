@@ -183,6 +183,12 @@ def main():
     m = brentq(lambda m:m**3/(STAR+m)**2 - mf, .00001, .1)
     print('OpenOrbit period, equivalent dark mass (days, Jupiter masses):',
           ext['period_days'], round(m*MJ,3))
+    # Reconstruct the published Section 6 selection, not a per-star planet flag.
+    threshold = 13/MJ
+    required = (threshold**3/mf)**0.5 - threshold
+    distance = 1000/float(ext['parallax_corrected_mas'])
+    print("OpenOrbit quality bits, pc, primary mass in solar masses required for 13 MJ:",
+          ext['flag_bits'], round(distance,3), round(required,3))
     avg = np.average(rv,weights=sig**-2)
     chisq = np.sum(((rv-avg)/sig)**2)
     print('Constant velocity, chi2, df, p:',avg,chisq,len(rv)-1,chi2.sf(chisq,len(rv)-1))
